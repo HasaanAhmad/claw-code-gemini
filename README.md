@@ -1,3 +1,229 @@
+# Claw Code Fork (Gemini + Multi-Provider)
+
+This repository is a personal fork focused on improving provider flexibility in the Rust CLI/runtime.
+
+## Original Work and Credit
+
+- Original project and core work: `instructkr/claw-code`
+- Upstream repository: [https://github.com/instructkr/claw-code](https://github.com/instructkr/claw-code)
+- This fork is not affiliated with or endorsed by upstream maintainers.
+
+## What I Changed
+
+- Added multi-provider selection support in Rust runtime flow.
+- Added Gemini provider support.
+- Added explicit provider override for ambiguous/custom model names.
+- Updated docs and setup flow for global `claw` usage from any folder.
+
+### Main feature summary
+
+- Providers supported in this fork:
+  - Anthropic
+  - xAI (Grok)
+  - OpenAI-compatible
+  - Gemini (OpenAI-compatible endpoint path)
+- Env override:
+  - `CLAW_PROVIDER=anthropic|xai|openai|gemini`
+- Gemini aliases:
+  - `gemini` -> `gemini-2.5-pro`
+  - `gemini-pro` -> `gemini-2.5-pro`
+  - `gemini-flash` -> `gemini-2.5-flash`
+
+## Files Updated for This Fork Feature
+
+- `rust/crates/api/src/providers/mod.rs`
+- `rust/crates/api/src/providers/openai_compat.rs`
+- `rust/crates/api/src/client.rs`
+- `rust/crates/api/src/lib.rs`
+- `rust/crates/claw-cli/src/main.rs`
+
+## Build
+
+```bash
+cd rust
+cargo build --release -p claw-cli
+```
+
+Binary path:
+
+```bash
+rust/target/release/claw
+```
+
+## Make `claw` Global (macOS/zsh)
+
+```bash
+mkdir -p "$HOME/.local/bin"
+ln -sf "$PWD/rust/target/release/claw" "$HOME/.local/bin/claw"
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc"
+source "$HOME/.zshrc"
+hash -r
+```
+
+Verify:
+
+```bash
+which claw
+claw --version
+```
+
+## Provider Setup
+
+### Gemini
+
+```bash
+export GEMINI_API_KEY="your_key"
+export GEMINI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"  # optional
+export CLAW_PROVIDER="gemini"  # optional but useful for custom model names
+```
+
+Run:
+
+```bash
+claw --model gemini "say hi"
+```
+
+### OpenAI-compatible
+
+```bash
+export OPENAI_API_KEY="your_key"
+export OPENAI_BASE_URL="https://api.openai.com/v1"  # optional
+export CLAW_PROVIDER="openai"  # optional
+```
+
+### xAI
+
+```bash
+export XAI_API_KEY="your_key"
+export XAI_BASE_URL="https://api.x.ai"  # optional
+export CLAW_PROVIDER="xai"  # optional
+```
+
+### Anthropic
+
+```bash
+export ANTHROPIC_API_KEY="your_key"
+export ANTHROPIC_BASE_URL="https://api.anthropic.com"  # optional
+```
+
+## License and Attribution
+
+- Keep upstream license and notices intact.
+- Keep attribution to upstream authors when redistributing this fork.
+- Clearly label fork-specific modifications (as done in this README).
+# Claw Code Fork (Gemini + Multi-Provider)
+
+This repository is a personal fork focused on improving provider flexibility in the Rust CLI/runtime.
+
+## Original Work and Credit
+
+- Original project and core work: `instructkr/claw-code`
+- Upstream repository: [https://github.com/instructkr/claw-code](https://github.com/instructkr/claw-code)
+- This fork is not affiliated with or endorsed by upstream maintainers.
+
+## What I Changed
+
+- Added multi-provider selection support in Rust runtime flow.
+- Added Gemini provider support.
+- Added explicit provider override for ambiguous/custom model names.
+- Updated docs and setup flow for global `claw` usage from any folder.
+
+### Main feature summary
+
+- Providers supported in this fork:
+  - Anthropic
+  - xAI (Grok)
+  - OpenAI-compatible
+  - Gemini (OpenAI-compatible endpoint path)
+- Env override:
+  - `CLAW_PROVIDER=anthropic|xai|openai|gemini`
+- Gemini aliases:
+  - `gemini` -> `gemini-2.5-pro`
+  - `gemini-pro` -> `gemini-2.5-pro`
+  - `gemini-flash` -> `gemini-2.5-flash`
+
+## Files Updated for This Fork Feature
+
+- `rust/crates/api/src/providers/mod.rs`
+- `rust/crates/api/src/providers/openai_compat.rs`
+- `rust/crates/api/src/client.rs`
+- `rust/crates/api/src/lib.rs`
+- `rust/crates/claw-cli/src/main.rs`
+
+## Build
+
+```bash
+cd rust
+cargo build --release -p claw-cli
+```
+
+Binary path:
+
+```bash
+rust/target/release/claw
+```
+
+## Make `claw` Global (macOS/zsh)
+
+```bash
+mkdir -p "$HOME/.local/bin"
+ln -sf "$PWD/rust/target/release/claw" "$HOME/.local/bin/claw"
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc"
+source "$HOME/.zshrc"
+hash -r
+```
+
+Verify:
+
+```bash
+which claw
+claw --version
+```
+
+## Provider Setup
+
+### Gemini
+
+```bash
+export GEMINI_API_KEY="your_key"
+export GEMINI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"  # optional
+export CLAW_PROVIDER="gemini"  # optional but useful for custom model names
+```
+
+Run:
+
+```bash
+claw --model gemini "say hi"
+```
+
+### OpenAI-compatible
+
+```bash
+export OPENAI_API_KEY="your_key"
+export OPENAI_BASE_URL="https://api.openai.com/v1"  # optional
+export CLAW_PROVIDER="openai"  # optional
+```
+
+### xAI
+
+```bash
+export XAI_API_KEY="your_key"
+export XAI_BASE_URL="https://api.x.ai"  # optional
+export CLAW_PROVIDER="xai"  # optional
+```
+
+### Anthropic
+
+```bash
+export ANTHROPIC_API_KEY="your_key"
+export ANTHROPIC_BASE_URL="https://api.anthropic.com"  # optional
+```
+
+## License and Attribution
+
+- Keep upstream license and notices intact.
+- Keep attribution to upstream authors when redistributing this fork.
+- Clearly label fork-specific modifications (as done in this README).
 # Rewriting Project Claw Code
 
 <p align="center">

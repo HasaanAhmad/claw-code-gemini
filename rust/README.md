@@ -1,3 +1,121 @@
+# Claw Code Rust Fork Notes
+
+This Rust workspace is used in a personal fork that adds multi-provider support and Gemini routing in the CLI/runtime path.
+
+## Original Author / Upstream
+
+- Upstream project: [instructkr/claw-code](https://github.com/instructkr/claw-code)
+- This fork keeps credit to original authors and documents fork-only changes.
+
+## Fork Changes in Rust
+
+- Added `ProviderKind::Gemini` and Gemini metadata/model detection.
+- Added Gemini OpenAI-compatible config:
+  - `GEMINI_API_KEY`
+  - `GEMINI_BASE_URL` (default: `https://generativelanguage.googleapis.com/v1beta/openai`)
+- Added provider override support:
+  - `CLAW_PROVIDER=anthropic|xai|openai|gemini`
+- Updated CLI runtime path to use provider-aware client selection.
+
+## Changed Files
+
+- `crates/api/src/providers/mod.rs`
+- `crates/api/src/providers/openai_compat.rs`
+- `crates/api/src/client.rs`
+- `crates/api/src/lib.rs`
+- `crates/claw-cli/src/main.rs`
+
+## Build and Run
+
+```bash
+cargo build --release -p claw-cli
+./target/release/claw --help
+```
+
+## Gemini Quick Start
+
+```bash
+export GEMINI_API_KEY="your_key"
+export GEMINI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"  # optional
+export CLAW_PROVIDER="gemini"  # optional for custom model names
+
+./target/release/claw --model gemini "hello"
+```
+
+## Global Command (optional)
+
+```bash
+mkdir -p "$HOME/.local/bin"
+ln -sf "$PWD/target/release/claw" "$HOME/.local/bin/claw"
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc"
+source "$HOME/.zshrc"
+hash -r
+```
+
+Then:
+
+```bash
+claw --model gemini
+```
+# Claw Code Rust Fork Notes
+
+This Rust workspace is used in a personal fork that adds multi-provider support and Gemini routing in the CLI/runtime path.
+
+## Original Author / Upstream
+
+- Upstream project: [instructkr/claw-code](https://github.com/instructkr/claw-code)
+- This fork keeps credit to original authors and documents fork-only changes.
+
+## Fork Changes in Rust
+
+- Added `ProviderKind::Gemini` and Gemini metadata/model detection.
+- Added Gemini OpenAI-compatible config:
+  - `GEMINI_API_KEY`
+  - `GEMINI_BASE_URL` (default: `https://generativelanguage.googleapis.com/v1beta/openai`)
+- Added provider override support:
+  - `CLAW_PROVIDER=anthropic|xai|openai|gemini`
+- Updated CLI runtime path to use provider-aware client selection.
+
+## Changed Files
+
+- `crates/api/src/providers/mod.rs`
+- `crates/api/src/providers/openai_compat.rs`
+- `crates/api/src/client.rs`
+- `crates/api/src/lib.rs`
+- `crates/claw-cli/src/main.rs`
+
+## Build and Run
+
+```bash
+cargo build --release -p claw-cli
+./target/release/claw --help
+```
+
+## Gemini Quick Start
+
+```bash
+export GEMINI_API_KEY="your_key"
+export GEMINI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"  # optional
+export CLAW_PROVIDER="gemini"  # optional for custom model names
+
+./target/release/claw --model gemini "hello"
+```
+
+## Global Command (optional)
+
+```bash
+mkdir -p "$HOME/.local/bin"
+ln -sf "$PWD/target/release/claw" "$HOME/.local/bin/claw"
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc"
+source "$HOME/.zshrc"
+hash -r
+```
+
+Then:
+
+```bash
+claw --model gemini
+```
 # Claw Code
 
 Claw Code is a local coding-agent CLI implemented in safe Rust. It is **Claude Code inspired** and developed as a **clean-room implementation**: it aims for a strong local agent experience, but it is **not** a direct port or copy of Claude Code.
