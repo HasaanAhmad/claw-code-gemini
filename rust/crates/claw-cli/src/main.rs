@@ -3060,6 +3060,7 @@ impl DefaultRuntimeClient {
         progress_reporter: Option<InternalPromptProgressReporter>,
     ) -> Result<Self, Box<dyn std::error::Error>> {
         let resolved_model = api::resolve_model_alias(&model);
+        // Fork addition: route the CLI runtime by provider instead of always Claw/Anthropic.
         let provider_kind = api::detect_provider_kind(&resolved_model);
         let default_auth = if provider_kind == ProviderKind::ClawApi {
             Some(resolve_cli_auth_source()?)

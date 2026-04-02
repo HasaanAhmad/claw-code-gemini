@@ -23,6 +23,7 @@ pub enum ProviderClient {
     ClawApi(ClawApiClient),
     Xai(OpenAiCompatClient),
     OpenAi(OpenAiCompatClient),
+    // Fork addition: Gemini uses OpenAI-compatible transport.
     Gemini(OpenAiCompatClient),
 }
 

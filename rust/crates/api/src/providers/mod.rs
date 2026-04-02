@@ -28,6 +28,7 @@ pub enum ProviderKind {
     ClawApi,
     Xai,
     OpenAi,
+    // Fork addition: explicit Gemini provider support.
     Gemini,
 }
 
@@ -261,6 +262,7 @@ pub fn detect_provider_kind(model: &str) -> ProviderKind {
 }
 
 fn provider_from_env() -> Option<ProviderKind> {
+    // Fork addition: allow users to force provider selection for custom model names.
     std::env::var("CLAW_PROVIDER")
         .ok()
         .and_then(|value| ProviderKind::parse(&value))
