@@ -11,6 +11,33 @@ The Rust workspace is the current main product surface. The `claw` binary provid
 - **Primary implementation:** Rust workspace in this repository
 - **Platform focus:** macOS and Linux developer workstations
 
+## Fork customizations (your work)
+
+This fork adds multi-provider runtime support beyond Anthropic and includes Gemini support in the main CLI path.
+
+### What was added
+
+- Provider-aware routing in the runtime chat flow (not only in the low-level API crate)
+- Explicit provider override via `CLAW_PROVIDER`
+  - supported values: `anthropic`, `xai`, `openai`, `gemini`
+- Gemini provider support via OpenAI-compatible endpoint
+  - `GEMINI_API_KEY`
+  - `GEMINI_BASE_URL` (default: `https://generativelanguage.googleapis.com/v1beta/openai`)
+- Gemini model alias handling
+  - `gemini` -> `gemini-2.5-pro`
+  - `gemini-pro` -> `gemini-2.5-pro`
+  - `gemini-flash` -> `gemini-2.5-flash`
+- Improved provider detection for non-Anthropic model families (xAI/OpenAI/Gemini)
+
+### Files changed for this fork feature
+
+- `crates/api/src/providers/mod.rs`
+- `crates/api/src/providers/openai_compat.rs`
+- `crates/api/src/client.rs`
+- `crates/api/src/lib.rs`
+- `crates/claw-cli/src/main.rs`
+- `README.md` (this file)
+
 ## Install, build, and run
 
 ### Prerequisites
@@ -97,6 +124,41 @@ From the release build:
 ./target/release/claw prompt "explain crates/runtime"
 ```
 
+### Make `claw` available globally (macOS/zsh)
+
+After building, create a user-level symlink:
+
+```bash
+mkdir -p "$HOME/.local/bin"
+ln -sf "$PWD/target/release/claw" "$HOME/.local/bin/claw"
+```
+
+Ensure `~/.local/bin` is in PATH (for zsh):
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc"
+source "$HOME/.zshrc"
+hash -r
+```
+
+Then run from any folder:
+
+```bash
+claw --help
+```
+
+### Gemini quick start
+
+```bash
+export GEMINI_API_KEY="your_key"
+# optional
+export GEMINI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"
+# optional for ambiguous/custom model names
+export CLAW_PROVIDER="gemini"
+
+claw --model gemini "say hi in one line"
+```
+
 ## Supported capabilities
 
 - Interactive REPL and one-shot prompt execution
@@ -144,3 +206,20 @@ The Rust workspace is the active product implementation. It currently includes t
 ## License
 
 See the repository root for licensing details.
+
+## Attribution note for public forks
+
+If you publish this as your own fork/repo, keep attribution clear:
+
+- Keep the original upstream repository link visible
+- Keep original license text and notices intact
+- Clearly label your changes as fork-specific modifications
+- Avoid implying affiliation or original authorship of upstream work
+
+Suggested attribution snippet:
+
+```text
+This repository is a personal fork of the Claw Code project.
+Original upstream work and credits belong to the original authors/maintainers.
+This fork adds provider-selection improvements and Gemini support in the Rust CLI/runtime flow.
+```
